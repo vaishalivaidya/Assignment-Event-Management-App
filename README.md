@@ -26,14 +26,14 @@ The interesting part is the **capacity guarantee**: when many people try to take
 ## Setup and run
 
 ```bash
-# 1. Install dependencies (also generates the Prisma client)
+# 1. Create your local env file (the defaults work with docker compose)
+cp .env.example .env          # PowerShell: Copy-Item .env.example .env
+
+# 2. Install dependencies (also generates the Prisma client)
 pnpm install
 
-# 2. Start PostgreSQL (host port 5433, so it won't clash with a local Postgres on 5432)
+# 3. Start PostgreSQL (host port 5433, so it won't clash with a local Postgres on 5432)
 docker compose up -d
-
-# 3. Create your local env file (the defaults work with docker compose)
-cp .env.example .env          # PowerShell: Copy-Item .env.example .env
 
 # 4. Create the tables and load demo data
 pnpm db:migrate

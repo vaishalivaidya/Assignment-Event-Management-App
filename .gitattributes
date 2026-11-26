@@ -1,0 +1,5 @@
+# Keep LF line endings in the repository and in every checkout. Prisma stores a
+# checksum of each migration file; CRLF on Windows would make it look modified.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
