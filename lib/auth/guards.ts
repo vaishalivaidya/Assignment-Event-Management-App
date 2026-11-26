@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
+import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { AppError } from "@/lib/errors";
 import type { Role } from "@/lib/generated/prisma/enums";
@@ -22,11 +23,11 @@ export function getActor(request: NextRequest): Promise<Actor | null> {
   return actorFromToken(request.cookies.get(SESSION_COOKIE)?.value);
 }
 
-/** For server components (pages and layouts). */
-export async function getCurrentActor(): Promise<Actor | null> {
+/** For server components (pages and layouts). Cached per request: header and page share one lookup. */
+export const getCurrentActor = cache(async (): Promise<Actor | null> => {
   const store = await cookies();
   return actorFromToken(store.get(SESSION_COOKIE)?.value);
-}
+});
 
 export async function requireUser(request: NextRequest): Promise<Actor> {
   const actor = await getActor(request);

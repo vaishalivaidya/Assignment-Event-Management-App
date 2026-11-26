@@ -1,16 +1,24 @@
 // Demo data for local development. Wipes and recreates everything, so it is
-// safe to re-run. Event times are relative to "now" so "upcoming" stays true.
+// safe to re-run. Events are scheduled N days from today, so "upcoming" stays true.
 import "dotenv/config";
 import bcrypt from "bcryptjs";
+import { utcToZonedLocal, zonedLocalToUtc } from "../lib/datetime";
 import { prisma } from "../lib/db";
 
 // Demo-only password, documented in the README. Never use in production.
 const DEMO_PASSWORD = "Password123!";
 const HOUR_MS = 60 * 60 * 1000;
-const DAY_MS = 24 * HOUR_MS;
 
 function fromNow(ms: number): Date {
   return new Date(Date.now() + ms);
+}
+
+/** A wall-clock time ("18:30") in `timeZone`, `days` days after today there. */
+function at(days: number, time: string, timeZone: string): Date {
+  const today = utcToZonedLocal(new Date(), timeZone).slice(0, 10);
+  const date = new Date(`${today}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return zonedLocalToUtc(`${date.toISOString().slice(0, 10)}T${time}`, timeZone)!;
 }
 
 async function main() {
@@ -50,8 +58,8 @@ async function main() {
     title: "React Meetup Pune",
     description:
       "An evening of short talks on React Server Components, testing and performance, followed by networking.",
-    startsAt: fromNow(7 * DAY_MS),
-    endsAt: fromNow(7 * DAY_MS + 3 * HOUR_MS),
+    startsAt: at(7, "18:30", "Asia/Kolkata"),
+    endsAt: at(7, "21:00", "Asia/Kolkata"),
     timezone: "Asia/Kolkata",
     venue: "Hinjewadi Tech Park, Pune",
     capacity: 50,
@@ -63,8 +71,8 @@ async function main() {
     organizerId: org1.id,
     title: "Hands-on PostgreSQL Workshop",
     description: "Small-group workshop: indexes, transactions and row locking, with exercises.",
-    startsAt: fromNow(10 * DAY_MS),
-    endsAt: fromNow(10 * DAY_MS + 4 * HOUR_MS),
+    startsAt: at(10, "10:00", "Asia/Kolkata"),
+    endsAt: at(10, "14:00", "Asia/Kolkata"),
     timezone: "Asia/Kolkata",
     venue: "Koregaon Park Co-working, Pune",
     capacity: 3,
@@ -76,7 +84,7 @@ async function main() {
     organizerId: org1.id,
     title: "Founders Breakfast",
     description: "An informal breakfast for early-stage founders. Very limited seats.",
-    startsAt: fromNow(5 * DAY_MS),
+    startsAt: at(5, "08:30", "Asia/Kolkata"),
     timezone: "Asia/Kolkata",
     venue: "Cafe Arabica, Baner, Pune",
     capacity: 2,
@@ -88,8 +96,8 @@ async function main() {
     organizerId: org2.id,
     title: "TypeScript London Online",
     description: "Monthly online meetup about advanced TypeScript patterns.",
-    startsAt: fromNow(14 * DAY_MS),
-    endsAt: fromNow(14 * DAY_MS + 2 * HOUR_MS),
+    startsAt: at(14, "18:30", "Europe/London"),
+    endsAt: at(14, "20:30", "Europe/London"),
     timezone: "Europe/London",
     venue: "Online (link sent after registration)",
     capacity: 100,
@@ -101,7 +109,7 @@ async function main() {
     organizerId: org1.id,
     title: "Design Systems Day (draft)",
     description: "Still being planned.",
-    startsAt: fromNow(30 * DAY_MS),
+    startsAt: at(30, "10:00", "Asia/Kolkata"),
     timezone: "Asia/Kolkata",
     venue: "TBC",
     capacity: 80,
@@ -113,7 +121,7 @@ async function main() {
     organizerId: org2.id,
     title: "Cloud Cost Clinic (canceled)",
     description: "Canceled because the speaker is unavailable.",
-    startsAt: fromNow(3 * DAY_MS),
+    startsAt: at(3, "16:00", "Asia/Kolkata"),
     timezone: "Asia/Kolkata",
     venue: "Online",
     capacity: 30,
