@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { imageUrl } from "@/lib/images";
 import { cache } from "react";
 import { AvailabilityBadge } from "@/components/events/availability-badge";
+import { CoverImage } from "@/components/events/cover-image";
 import { RegistrationPanel } from "@/components/events/registration-panel";
 import { Badge } from "@/components/ui/badge";
 import { getCurrentActor, type Actor } from "@/lib/auth/guards";
@@ -40,17 +41,13 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
       </Link>
 
       {event.coverImageId && (
-        <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/40">
-          <Image
-            src={imageUrl(event.coverImageId)}
+        <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl shadow-black/40">
+          <CoverImage
+            imageId={event.coverImageId}
             alt={`Cover image for ${event.title}`}
-            fill
-            unoptimized
             priority
             sizes="(min-width: 1024px) 976px, 100vw"
-            className="object-cover"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-canvas/70 via-transparent to-transparent" />
         </div>
       )}
 

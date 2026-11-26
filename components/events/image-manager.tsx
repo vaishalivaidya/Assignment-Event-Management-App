@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/api-client";
 import { ACCEPTED_IMAGE_TYPES, imageUrl, MAX_GALLERY_IMAGES, MAX_IMAGE_BYTES } from "@/lib/images";
+import { CoverImage } from "./cover-image";
 
 type Props = { eventId: string; eventTitle: string; coverImageId: string | null; galleryImageIds: string[] };
 
@@ -69,7 +70,7 @@ export function ImageManager({ eventId, eventTitle, coverImageId, galleryImageId
         <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="relative aspect-[2/1] w-full overflow-hidden rounded-xl border border-line bg-surface-2 sm:w-64">
             {coverImageId ? (
-              <Image src={imageUrl(coverImageId)} alt={`Cover image for ${eventTitle}`} fill unoptimized sizes="256px" className="object-cover" />
+              <CoverImage imageId={coverImageId} alt={`Cover image for ${eventTitle}`} sizes="256px" />
             ) : (
               <span className="grid h-full place-items-center text-xs text-ink-subtle">No cover image yet</span>
             )}
