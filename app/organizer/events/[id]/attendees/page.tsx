@@ -17,7 +17,7 @@ export default async function AttendeesPage({ params }: PageProps<"/organizer/ev
 
   return (
     <div className="space-y-6">
-      <Link href="/organizer" className="text-sm font-medium text-indigo-700 hover:underline">
+      <Link href="/organizer" className="text-sm font-medium text-brand-soft hover:underline">
         ← Dashboard
       </Link>
       <PageHeader
@@ -32,8 +32,8 @@ export default async function AttendeesPage({ params }: PageProps<"/organizer/ev
           ["Registered", event.activeRegistrations],
           ["Places left", event.placesLeft],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-slate-200 bg-white p-3">
-            <dt className="text-xs text-slate-500">{label}</dt>
+          <div key={label} className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-3">
+            <dt className="text-xs text-ink-subtle">{label}</dt>
             <dd className="mt-1 text-xl font-semibold tabular-nums">{value}</dd>
           </div>
         ))}
@@ -46,31 +46,31 @@ export default async function AttendeesPage({ params }: PageProps<"/organizer/ev
             : "Publish the event so attendees can find it and register."}
         </EmptyState>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20">
           <table className="w-full min-w-[560px] text-left text-sm">
             <caption className="sr-only">Registered attendees</caption>
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
+            <thead className="border-b border-line bg-surface-2 text-xs font-medium tracking-wide text-ink-subtle uppercase">
               <tr>
                 <th scope="col" className="px-4 py-3">Name</th>
                 <th scope="col" className="px-4 py-3">Email</th>
                 <th scope="col" className="px-4 py-3">Registered</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-line">
               {attendees.map((attendee) => (
                 <tr key={attendee.registrationId}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{attendee.name}</td>
+                  <td className="px-4 py-3 font-medium text-ink">{attendee.name}</td>
                   <td className="px-4 py-3">
-                    <a href={`mailto:${attendee.email}`} className="text-indigo-700 hover:underline">
+                    <a href={`mailto:${attendee.email}`} className="text-brand-soft hover:underline">
                       {attendee.email}
                     </a>
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{formatDateTime(attendee.registeredAt, event.timezone)}</td>
+                  <td className="px-4 py-3 text-ink-muted">{formatDateTime(attendee.registeredAt, event.timezone)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="border-t border-slate-200 px-4 py-2 text-xs text-slate-500">
+          <p className="border-t border-line px-4 py-2 text-xs text-ink-subtle">
             Times in the event&apos;s time zone ({formatTimeZone(event.timezone)}).
           </p>
         </div>

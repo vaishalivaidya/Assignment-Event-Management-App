@@ -29,7 +29,7 @@ export default async function MyRegistrationsPage() {
       <PageHeader title="My registrations" description="Events you're going to, and ones you've been to or canceled." />
 
       <section aria-labelledby="upcoming-heading">
-        <h2 id="upcoming-heading" className="mb-3 text-lg font-semibold text-slate-900">
+        <h2 id="upcoming-heading" className="mb-3 text-lg font-semibold text-ink">
           Upcoming ({upcoming.length})
         </h2>
         {upcoming.length === 0 ? (
@@ -41,19 +41,19 @@ export default async function MyRegistrationsPage() {
             {upcoming.map((registration) => (
               <li
                 key={registration.id}
-                className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-start sm:justify-between"
+                className="flex flex-col gap-4 rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-5 sm:flex-row sm:items-start sm:justify-between"
               >
                 <div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-ink">
                     <Link href={`/events/${registration.event.id}`} className="hover:underline">
                       {registration.event.title}
                     </Link>
                   </h3>
-                  <p className="mt-1 text-sm text-slate-700">
+                  <p className="mt-1 text-sm text-ink-soft">
                     {formatEventSchedule(registration.event.startsAt, registration.event.endsAt, registration.event.timezone)}
                   </p>
-                  <p className="text-sm text-slate-500">{registration.event.venue}</p>
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="text-sm text-ink-subtle">{registration.event.venue}</p>
+                  <p className="mt-2 text-xs text-ink-subtle">
                     Registered {formatDateTime(registration.registeredAt, registration.event.timezone)}
                   </p>
                 </div>
@@ -68,16 +68,16 @@ export default async function MyRegistrationsPage() {
 
       {past.length > 0 && (
         <section aria-labelledby="past-heading" className="mt-10">
-          <h2 id="past-heading" className="mb-3 text-lg font-semibold text-slate-900">
+          <h2 id="past-heading" className="mb-3 text-lg font-semibold text-ink">
             Past and canceled ({past.length})
           </h2>
-          <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20">
             {past.map((registration) => {
               const label = pastLabel(registration);
               return (
-                <li key={registration.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-slate-500">
+                <li key={registration.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-ink-subtle">
                   <div>
-                    <p className="font-medium text-slate-600">{registration.event.title}</p>
+                    <p className="font-medium text-ink-muted">{registration.event.title}</p>
                     <p className="text-sm">
                       {formatEventSchedule(registration.event.startsAt, registration.event.endsAt, registration.event.timezone)}
                     </p>

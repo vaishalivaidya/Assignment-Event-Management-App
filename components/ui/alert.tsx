@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 type Tone = "success" | "error" | "info";
 
 const tones: Record<Tone, string> = {
-  success: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  error: "border-red-200 bg-red-50 text-red-900",
-  info: "border-slate-200 bg-slate-50 text-slate-800",
+  success: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
+  error: "border-rose-500/30 bg-rose-500/10 text-rose-200",
+  info: "border-line bg-surface-2 text-ink-soft",
 };
 
 /** Message box. Errors use role="alert" so screen readers announce them at once. */

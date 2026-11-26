@@ -31,24 +31,24 @@ export default async function OrganizerDashboardPage() {
         {/* Phones: one card per event, so the numbers and actions stay visible. */}
         <ul className="space-y-3 md:hidden">
           {events.map((event) => (
-            <li key={event.id} className="rounded-xl border border-slate-200 bg-white p-4">
+            <li key={event.id} className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-4">
               <div className="flex flex-wrap gap-1">
                 <StatusBadge status={event.status} />
                 {event.status === "PUBLISHED" && event.availability === "STARTED" && <Badge>Started</Badge>}
                 {event.status === "PUBLISHED" && event.availability === "FULL" && <Badge tone="amber">Full</Badge>}
               </div>
-              <Link href={`/events/${event.id}`} className="mt-2 block font-medium text-slate-900 hover:underline">
+              <Link href={`/events/${event.id}`} className="mt-2 block font-medium text-ink hover:underline">
                 {event.title}
               </Link>
-              <p className="mt-1 text-xs text-slate-500">{formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}</p>
+              <p className="mt-1 text-xs text-ink-subtle">{formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}</p>
               <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-sm">
                 {[
                   ["Capacity", event.capacity],
                   ["Registered", event.activeRegistrations],
                   ["Left", event.placesLeft],
                 ].map(([label, value]) => (
-                  <div key={label} className="rounded-lg bg-slate-50 py-2">
-                    <dt className="text-xs text-slate-500">{label}</dt>
+                  <div key={label} className="rounded-lg bg-surface-2 py-2">
+                    <dt className="text-xs text-ink-subtle">{label}</dt>
                     <dd className="font-semibold tabular-nums">{value}</dd>
                   </div>
                 ))}
@@ -65,10 +65,10 @@ export default async function OrganizerDashboardPage() {
           ))}
         </ul>
 
-        <div className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white md:block">
+        <div className="hidden overflow-x-auto rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 md:block">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Your events with capacity and registrations</caption>
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
+            <thead className="border-b border-line bg-surface-2 text-xs font-medium tracking-wide text-ink-subtle uppercase">
               <tr>
                 <th scope="col" className="px-4 py-3">Event</th>
                 <th scope="col" className="px-4 py-3">Status</th>
@@ -78,14 +78,14 @@ export default async function OrganizerDashboardPage() {
                 <th scope="col" className="px-4 py-3"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-line">
               {events.map((event) => (
                 <tr key={event.id} className="align-top">
                   <td className="px-4 py-4">
-                    <Link href={`/events/${event.id}`} className="font-medium text-slate-900 hover:underline">
+                    <Link href={`/events/${event.id}`} className="font-medium text-ink hover:underline">
                       {event.title}
                     </Link>
-                    <p className="mt-1 text-xs text-slate-500">{formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}</p>
+                    <p className="mt-1 text-xs text-ink-subtle">{formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}</p>
                   </td>
                   <td className="px-4 py-4">
                     <div className="flex flex-wrap gap-1">

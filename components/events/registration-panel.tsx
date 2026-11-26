@@ -84,15 +84,15 @@ export function RegistrationPanel({ eventId, eventTitle, availability, viewerRol
     }
 
     if (viewerRole === "ORGANIZER") {
-      return <p className="text-sm text-slate-600">Organizer accounts can&apos;t register. Log in as an attendee to register.</p>;
+      return <p className="text-sm text-ink-muted">Organizer accounts can&apos;t register. Log in as an attendee to register.</p>;
     }
 
     if (registrationId) {
       if (isConfirmingCancel) {
         return (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-            <p className="text-sm font-medium text-slate-900">Cancel your registration?</p>
-            <p className="mt-1 text-sm text-slate-600">Your place will be released to someone else.</p>
+          <div className="rounded-lg border border-line bg-surface-2 p-4">
+            <p className="text-sm font-medium text-ink">Cancel your registration?</p>
+            <p className="mt-1 text-sm text-ink-muted">Your place will be released to someone else.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="danger" onClick={cancel} isLoading={isPending}>
                 Yes, cancel registration
@@ -106,7 +106,7 @@ export function RegistrationPanel({ eventId, eventTitle, availability, viewerRol
       }
       return (
         <div className="space-y-3">
-          <p className="text-sm font-medium text-emerald-800">You&apos;re registered for this event.</p>
+          <p className="text-sm font-medium text-emerald-300">You&apos;re registered for this event.</p>
           {availability !== "STARTED" && (
             <Button variant="danger" onClick={() => setIsConfirmingCancel(true)}>
               Cancel registration
@@ -117,15 +117,15 @@ export function RegistrationPanel({ eventId, eventTitle, availability, viewerRol
     }
 
     const closedReason = CLOSED_REASON[availability];
-    if (closedReason) return <p className="text-sm text-slate-600">{closedReason}</p>;
+    if (closedReason) return <p className="text-sm text-ink-muted">{closedReason}</p>;
 
     if (!viewerRole) {
       return (
         <div className="space-y-2">
           <LinkButton href={`/login?next=${encodeURIComponent(`/events/${eventId}`)}`}>Log in to register</LinkButton>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ink-muted">
             No account?{" "}
-            <Link href={`/signup?next=${encodeURIComponent(`/events/${eventId}`)}`} className="font-medium text-indigo-700 hover:underline">
+            <Link href={`/signup?next=${encodeURIComponent(`/events/${eventId}`)}`} className="font-medium text-brand-soft hover:underline">
               Sign up as an attendee
             </Link>
           </p>

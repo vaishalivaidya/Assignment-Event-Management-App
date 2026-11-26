@@ -7,7 +7,7 @@ export function FormPageSkeleton({ label }: { label: string }) {
       <div className="mx-auto max-w-2xl space-y-6">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-8 w-2/3" />
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+        <div className="space-y-4 rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
           {Array.from({ length: 5 }, (_, i) => (
             <Skeleton key={i} className="h-10" />
           ))}

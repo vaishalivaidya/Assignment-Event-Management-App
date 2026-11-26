@@ -37,9 +37,9 @@ export function EventStatusActions({ eventId, status, activeRegistrations, hasSt
       <div aria-live="polite">{message && <Alert tone={message.tone}>{message.text}</Alert>}</div>
 
       {isConfirmingCancel ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-          <p className="text-sm font-semibold text-red-900">Cancel this event?</p>
-          <p className="mt-1 text-sm text-red-900">
+        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4">
+          <p className="text-sm font-semibold text-rose-200">Cancel this event?</p>
+          <p className="mt-1 text-sm text-rose-200">
             {activeRegistrations > 0
               ? `${pluralize(activeRegistrations, "registered attendee")} will see it as canceled. `
               : ""}

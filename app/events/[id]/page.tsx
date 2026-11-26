@@ -33,7 +33,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
 
   return (
     <article>
-      <Link href="/" className="text-sm font-medium text-indigo-700 hover:underline">
+      <Link href="/" className="text-sm font-medium text-brand-soft hover:underline">
         ← All events
       </Link>
 
@@ -42,40 +42,40 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
           <AvailabilityBadge availability={event.availability} placesLeft={event.placesLeft} />
           {isOwner && <Badge tone="indigo">Your event</Badge>}
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{event.title}</h1>
-        <p className="mt-2 text-sm text-slate-600">Organized by {event.organizerName}</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">{event.title}</h1>
+        <p className="mt-2 text-sm text-ink-muted">Organized by {event.organizerName}</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <section aria-labelledby="about" className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-2">
-          <h2 id="about" className="text-base font-semibold text-slate-900">
+        <section aria-labelledby="about" className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6 lg:col-span-2">
+          <h2 id="about" className="text-base font-semibold text-ink">
             About this event
           </h2>
-          <p className="mt-3 text-sm leading-6 whitespace-pre-line text-slate-700">{event.description}</p>
+          <p className="mt-3 text-sm leading-6 whitespace-pre-line text-ink-soft">{event.description}</p>
         </section>
 
         {/* On phones the key facts and the Register button come before the description. */}
         <aside className="order-first space-y-6 lg:order-none">
-          <dl className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 text-sm">
+          <dl className="space-y-4 rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6 text-sm">
             <div>
-              <dt className="font-medium text-slate-500">When</dt>
-              <dd className="mt-1 text-slate-900">{formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}</dd>
-              <dd className="text-xs text-slate-500">Time zone: {formatTimeZone(event.timezone)}</dd>
+              <dt className="font-medium text-ink-subtle">When</dt>
+              <dd className="mt-1 text-ink">{formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}</dd>
+              <dd className="text-xs text-ink-subtle">Time zone: {formatTimeZone(event.timezone)}</dd>
             </div>
             <div>
-              <dt className="font-medium text-slate-500">Where</dt>
-              <dd className="mt-1 text-slate-900">{event.venue}</dd>
+              <dt className="font-medium text-ink-subtle">Where</dt>
+              <dd className="mt-1 text-ink">{event.venue}</dd>
             </div>
             <div>
-              <dt className="font-medium text-slate-500">Places</dt>
-              <dd className="mt-1 text-slate-900">
+              <dt className="font-medium text-ink-subtle">Places</dt>
+              <dd className="mt-1 text-ink">
                 {event.placesLeft} of {event.capacity} left
               </dd>
-              <dd className="text-xs text-slate-500">{event.activeRegistrations} registered</dd>
+              <dd className="text-xs text-ink-subtle">{event.activeRegistrations} registered</dd>
             </div>
           </dl>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
             <RegistrationPanel
               eventId={event.id}
               eventTitle={event.title}

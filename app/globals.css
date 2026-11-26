@@ -1,10 +1,44 @@
 @import "tailwindcss";
 
+/*
+ * Dark theme design tokens. Components use these names (bg-surface,
+ * text-ink-muted, border-line...) instead of raw palette colours, so the
+ * whole look is tuned here in one place.
+ */
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-canvas: #070a14; /* page background */
+  --color-surface: #0e1424; /* cards */
+  --color-surface-2: #131b30; /* table heads, inset panels */
+  --color-surface-3: #1b2440; /* hover, skeletons, code */
+  --color-line: #ffffff14; /* hairline borders */
+  --color-line-strong: #ffffff26; /* input borders */
+
+  --color-ink: #f1f5f9; /* headings, primary text */
+  --color-ink-soft: #cbd5e1; /* body text */
+  --color-ink-muted: #94a3b8; /* secondary text */
+  --color-ink-subtle: #7d8ba6; /* captions (still 4.5:1 on surface) */
+
+  --color-brand: #8b5cf6; /* violet */
+  --color-brand-soft: #a78bfa; /* links on dark */
+  --color-brand-2: #6366f1; /* indigo, for gradients */
+}
+
+:root {
+  color-scheme: dark; /* native date pickers, selects and scrollbars render dark */
 }
 
 body {
-  @apply bg-slate-50 text-slate-900;
+  @apply bg-canvas text-ink-soft;
+  /* Soft glows behind the content give depth without images. */
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(99 102 241 / 0.18), transparent 60%),
+    radial-gradient(50rem 28rem at 90% -5%, rgb(139 92 246 / 0.14), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.4);
 }

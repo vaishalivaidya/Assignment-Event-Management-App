@@ -56,29 +56,29 @@ export function SignupForm({ next }: { next: string | null }) {
         error={fieldError("password")}
       />
       <fieldset aria-describedby={fieldError("role") ? "role-error" : undefined}>
-        <legend className="text-sm font-medium text-slate-800">I want to</legend>
+        <legend className="text-sm font-medium text-ink">I want to</legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {roles.map((role) => (
             <label
               key={role.value}
-              className="flex cursor-pointer gap-3 rounded-lg border border-slate-300 bg-white p-3 has-checked:border-indigo-600 has-checked:ring-1 has-checked:ring-indigo-600"
+              className="flex cursor-pointer gap-3 rounded-lg border border-line-strong bg-surface p-3 transition-colors hover:border-white/25 has-checked:border-brand has-checked:bg-brand/10 has-checked:ring-1 has-checked:ring-brand"
             >
               <input
                 type="radio"
                 name="role"
                 value={role.value}
                 defaultChecked={role.value === "ATTENDEE"}
-                className="mt-0.5 accent-indigo-600"
+                className="mt-0.5 accent-violet-500"
               />
               <span>
-                <span className="block text-sm font-medium text-slate-900">{role.label}</span>
-                <span className="block text-xs text-slate-500">{role.hint}</span>
+                <span className="block text-sm font-medium text-ink">{role.label}</span>
+                <span className="block text-xs text-ink-subtle">{role.hint}</span>
               </span>
             </label>
           ))}
         </div>
         {fieldError("role") && (
-          <p id="role-error" className="mt-1.5 text-xs font-medium text-red-700">
+          <p id="role-error" className="mt-1.5 text-xs font-medium text-rose-400">
             {fieldError("role")}
           </p>
         )}
@@ -86,9 +86,9 @@ export function SignupForm({ next }: { next: string | null }) {
       <Button type="submit" isLoading={isPending} className="w-full">
         Create account
       </Button>
-      <p className="text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-ink-muted">
         Already have an account?{" "}
-        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-medium text-indigo-700 hover:underline">
+        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-medium text-brand-soft hover:underline">
           Log in
         </Link>
       </p>

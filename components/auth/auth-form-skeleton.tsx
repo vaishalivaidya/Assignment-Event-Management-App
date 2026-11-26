@@ -7,7 +7,7 @@ export function AuthFormSkeleton({ label }: { label: string }) {
       <div className="mx-auto max-w-sm">
         <Skeleton className="mb-2 h-8 w-40" />
         <Skeleton className="mb-6 h-4 w-64" />
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+        <div className="space-y-4 rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
           <Skeleton className="h-10" />
           <Skeleton className="h-10" />
           <Skeleton className="h-10" />

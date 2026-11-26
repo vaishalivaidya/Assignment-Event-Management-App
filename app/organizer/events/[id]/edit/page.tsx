@@ -22,7 +22,7 @@ export default async function EditEventPage({ params }: PageProps<"/organizer/ev
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <Link href="/organizer" className="text-sm font-medium text-indigo-700 hover:underline">
+        <Link href="/organizer" className="text-sm font-medium text-brand-soft hover:underline">
           ← Dashboard
         </Link>
       </div>
@@ -32,13 +32,13 @@ export default async function EditEventPage({ params }: PageProps<"/organizer/ev
         action={<StatusBadge status={event.status} />}
       />
 
-      <section aria-labelledby="status-heading" className="rounded-xl border border-slate-200 bg-white p-6">
+      <section aria-labelledby="status-heading" className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
         <h2 id="status-heading" className="mb-1 text-base font-semibold">
           Status
         </h2>
-        <p className="mb-4 text-sm text-slate-600">
+        <p className="mb-4 text-sm text-ink-muted">
           {event.activeRegistrations} of {event.capacity} places taken.{" "}
-          <Link href={`/organizer/events/${event.id}/attendees`} className="font-medium text-indigo-700 hover:underline">
+          <Link href={`/organizer/events/${event.id}/attendees`} className="font-medium text-brand-soft hover:underline">
             View attendees
           </Link>
         </p>
@@ -51,7 +51,7 @@ export default async function EditEventPage({ params }: PageProps<"/organizer/ev
       </section>
 
       {event.status !== "CANCELED" && (
-        <section aria-labelledby="details-heading" className="rounded-xl border border-slate-200 bg-white p-6">
+        <section aria-labelledby="details-heading" className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
           <h2 id="details-heading" className="mb-4 text-base font-semibold">
             Details
           </h2>

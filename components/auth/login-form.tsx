@@ -48,9 +48,9 @@ export function LoginForm({ next }: { next: string | null }) {
       <Button type="submit" isLoading={isPending} className="w-full">
         Log in
       </Button>
-      <p className="text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-ink-muted">
         New here?{" "}
-        <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-medium text-indigo-700 hover:underline">
+        <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-medium text-brand-soft hover:underline">
           Create an account
         </Link>
       </p>

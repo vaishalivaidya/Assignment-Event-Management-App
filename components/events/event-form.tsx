@@ -174,7 +174,7 @@ export function EventForm({ mode, timeZones, initial, eventId, activeRegistratio
         />
       </div>
 
-      <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-5">
+      <div className="flex flex-wrap gap-2 border-t border-line pt-5">
         {mode === "create" ? (
           <>
             <Button type="button" onClick={() => submit("PUBLISHED")} isLoading={pendingAction === "PUBLISHED"} disabled={isBusy}>

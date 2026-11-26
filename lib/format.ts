@@ -39,6 +39,15 @@ export function formatDateTime(iso: string, timeZone: string): string {
   return `${formatEventDate(iso, timeZone)}, ${formatTime(iso, timeZone, true)}`;
 }
 
+/** Month and day of an event in its own zone, for the date tile on cards: { month: "Dec", day: "3" }. */
+export function formatDateTile(iso: string, timeZone: string): { month: string; day: string } {
+  const parts = new Intl.DateTimeFormat(LOCALE, { month: "short", day: "numeric", timeZone }).formatToParts(new Date(iso));
+  return {
+    month: parts.find((part) => part.type === "month")?.value ?? "",
+    day: parts.find((part) => part.type === "day")?.value ?? "",
+  };
+}
+
 /** "Asia/Kolkata" → "Asia / Kolkata" for readable labels. */
 export function formatTimeZone(timeZone: string): string {
   return timeZone.replaceAll("_", " ").replaceAll("/", " / ");

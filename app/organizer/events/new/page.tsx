@@ -11,7 +11,7 @@ export default async function NewEventPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title="Create event" description="Save it as a draft to finish later, or publish it straight away." />
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
         <EventForm mode="create" timeZones={listTimeZones()} />
       </div>
     </div>

@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 /** Shown when a list has nothing in it. */
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-      <p className="text-base font-semibold text-slate-900">{title}</p>
-      {children && <div className="mx-auto mt-2 max-w-md text-sm text-slate-600">{children}</div>}
+    <div className="rounded-xl border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
+      <p className="text-base font-semibold text-ink">{title}</p>
+      {children && <div className="mx-auto mt-2 max-w-md text-sm text-ink-muted">{children}</div>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -13,7 +13,7 @@ export function EmptyState({ title, children, action }: { title: string; childre
 
 /** Grey placeholder block for loading states. */
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div aria-hidden="true" className={`animate-pulse rounded-md bg-slate-200 ${className}`} />;
+  return <div aria-hidden="true" className={`animate-pulse rounded-md bg-surface-3 ${className}`} />;
 }
 
 /** Wraps a loading layout so screen readers hear "Loading" once. */
@@ -30,8 +30,8 @@ export function PageHeader({ title, description, action }: { title: string; desc
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
-        {description && <p className="mt-1 text-sm text-slate-600">{description}</p>}
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">{title}</h1>
+        {description && <p className="mt-1 text-sm text-ink-muted">{description}</p>}
       </div>
       {action}
     </div>

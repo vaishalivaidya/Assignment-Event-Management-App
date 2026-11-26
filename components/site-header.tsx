@@ -5,7 +5,7 @@ import { LinkButton } from "@/components/ui/button";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { Skeleton } from "@/components/ui/states";
 
-const navLink = "rounded-md px-2 py-1 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900";
+const navLink = "rounded-md px-2 py-1 text-sm font-medium text-ink-soft hover:bg-surface-3 hover:text-ink";
 
 /**
  * The static part (logo, Events) renders immediately; the part that depends on
@@ -13,10 +13,16 @@ const navLink = "rounded-md px-2 py-1 text-sm font-medium text-slate-700 hover:b
  */
 export function SiteHeader() {
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-indigo-700">
-          Gather
+        <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          <span
+            aria-hidden="true"
+            className="grid size-7 place-items-center rounded-lg bg-linear-to-br from-brand-2 to-brand text-sm font-bold text-white shadow-md shadow-brand/30"
+          >
+            G
+          </span>
+          <span className="bg-linear-to-r from-white to-brand-soft bg-clip-text text-transparent">Gather</span>
         </Link>
         <nav aria-label="Main" className="flex flex-wrap items-center gap-1 sm:gap-2">
           <Link href="/" className={navLink}>
@@ -57,7 +63,7 @@ async function AccountLinks() {
           Dashboard
         </Link>
       )}
-      <span className="hidden px-2 text-sm text-slate-500 md:inline">
+      <span className="hidden px-2 text-sm text-ink-subtle md:inline">
         {actor.name} · {actor.role === "ORGANIZER" ? "Organizer" : "Attendee"}
       </span>
       <LogoutButton />

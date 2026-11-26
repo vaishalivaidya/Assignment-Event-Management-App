@@ -36,7 +36,7 @@ export function CancelRegistrationButton({ registrationId, eventTitle }: { regis
   return (
     <div className="space-y-2">
       {error && <Alert tone="error">{error}</Alert>}
-      <p className="text-sm text-slate-700">Cancel your place at {eventTitle}?</p>
+      <p className="text-sm text-ink-soft">Cancel your place at {eventTitle}?</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="danger" size="sm" onClick={cancel} isLoading={isPending}>
           Yes, cancel

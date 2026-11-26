@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 export type BadgeTone = "green" | "amber" | "red" | "slate" | "indigo";
 
 const tones: Record<BadgeTone, string> = {
-  green: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  amber: "bg-amber-50 text-amber-900 ring-amber-200",
-  red: "bg-red-50 text-red-800 ring-red-200",
-  slate: "bg-slate-100 text-slate-700 ring-slate-200",
-  indigo: "bg-indigo-50 text-indigo-800 ring-indigo-200",
+  green: "bg-emerald-500/10 text-emerald-300 ring-emerald-500/25",
+  amber: "bg-amber-500/10 text-amber-300 ring-amber-500/25",
+  red: "bg-rose-500/10 text-rose-300 ring-rose-500/25",
+  slate: "bg-white/5 text-ink-muted ring-white/10",
+  indigo: "bg-brand/15 text-brand-soft ring-brand/30",
 };
 
 export function Badge({ tone = "slate", children }: { tone?: BadgeTone; children: ReactNode }) {
