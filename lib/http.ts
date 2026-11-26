@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import type { NextRequest } from "next/server";
 import { AppError } from "@/lib/errors";
 
@@ -18,6 +19,9 @@ export function route<C = unknown>(handler: Handler<C>): Handler<C> {
       assertSameOrigin(request);
       return await handler(request, context);
     } catch (error) {
+      // Next.js signals things like "this route needs a live request, don't
+      // prerender it" by throwing; those must reach Next.js, not become a 500.
+      unstable_rethrow(error);
       return errorResponse(error);
     }
   };

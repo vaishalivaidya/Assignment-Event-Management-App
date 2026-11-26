@@ -67,7 +67,10 @@ export function zonedLocalToUtc(local: string, timeZone: string): Date | null {
   // the offset differs at the real instant (near a DST change).
   const firstGuess = wallAsUtc - zoneOffsetMs(new Date(wallAsUtc), timeZone);
   const corrected = wallAsUtc - zoneOffsetMs(new Date(firstGuess), timeZone);
-  return new Date(corrected);
+  if (utcToZonedLocal(new Date(corrected), timeZone) === local) return new Date(corrected);
+  // The wall time does not exist (skipped by a DST change). The first guess,
+  // made with the offset from before the change, lands after the gap.
+  return new Date(firstGuess);
 }
 
 /** Converts a UTC instant to "YYYY-MM-DDTHH:mm" wall-clock time in `timeZone` (for edit forms). */
