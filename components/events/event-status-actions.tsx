@@ -33,8 +33,10 @@ export function EventStatusActions({ eventId, status, activeRegistrations, hasSt
   }
 
   return (
-    <div className="space-y-3">
-      <div aria-live="polite">{message && <Alert tone={message.tone}>{message.text}</Alert>}</div>
+    <div>
+      <div aria-live="polite" className={message ? "mb-3" : undefined}>
+        {message && <Alert tone={message.tone}>{message.text}</Alert>}
+      </div>
 
       {isConfirmingCancel ? (
         <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4">

@@ -65,8 +65,11 @@ export function RegistrationPanel({ eventId, eventTitle, availability, viewerRol
   }
 
   return (
-    <div className="space-y-4">
-      <div aria-live="polite">{message && <Alert tone={message.tone}>{message.text}</Alert>}</div>
+    <div>
+      {/* The live region stays mounted so screen readers announce new messages; it only takes space when filled. */}
+      <div aria-live="polite" className={message ? "mb-4" : undefined}>
+        {message && <Alert tone={message.tone}>{message.text}</Alert>}
+      </div>
       {renderAction()}
     </div>
   );
