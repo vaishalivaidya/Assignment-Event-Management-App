@@ -92,6 +92,7 @@ Canceling a registration and editing capacity take **the same lock**, so a capac
 - One set of Zod schemas ([lib/validation](../lib/validation)) validates every request on the server. Failures return 422 with a message for each field, and the forms show them next to the right input.
 - Capacity rules: a positive whole number at most 100,000, and never below the current active registrations (checked inside the locked transaction).
 - Status rules: `DRAFT → PUBLISHED → CANCELED` and `DRAFT → CANCELED`. Canceled is final. A published event can go back to draft only while nobody is registered, and an event that has started can't be published.
+- Deleting: organizers can permanently delete their own events (with their images and registrations), except a published event that people are registered for, which must be canceled first so attendees see it's off. Deletes take the event row lock, so a registration racing a delete either gets in first (and the delete is refused) or finds no event (tested).
 - Every data page has loading (skeleton), empty and error (retry) states, plus a friendly 404.
 
 ## Assumptions
@@ -114,7 +115,7 @@ Canceling a registration and editing capacity take **the same lock**, so a capac
 
 ## Status
 
-**Done:** every core requirement in the brief. Event create, edit, publish and cancel, with owner-only access and all the validation rules. Public listing and detail page with places left, plus loading, empty and error states. Registration and cancellation with duplicate prevention, capacity enforcement, closed/started/canceled handling and race safety. Organizer dashboard with counts and the attendee list, protected by ownership. Attendee dashboard separating upcoming from past and canceled. Extra beyond the brief: a cover image and up to 5 gallery photos per event, and a dark theme. There are 73 automated tests, a manual race script, and the UI was checked in the browser at desktop and phone widths.
+**Done:** every core requirement in the brief. Event create, edit, publish and cancel, with owner-only access and all the validation rules. Public listing and detail page with places left, plus loading, empty and error states. Registration and cancellation with duplicate prevention, capacity enforcement, closed/started/canceled handling and race safety. Organizer dashboard with counts and the attendee list, protected by ownership. Attendee dashboard separating upcoming from past and canceled. Extra beyond the brief: a cover image and up to 5 gallery photos per event, deleting events, and a dark theme. There are 80 automated tests, a manual race script, and the UI was checked in the browser at desktop and phone widths.
 
 **Not done:**
 

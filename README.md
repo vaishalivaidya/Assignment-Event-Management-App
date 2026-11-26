@@ -76,7 +76,7 @@ Seeded events cover every case: plenty of room, one place left, full, a differen
 ## Tests
 
 ```bash
-pnpm test            # 73 tests: unit + integration (real Postgres) + route-level
+pnpm test            # 80 tests: unit + integration (real Postgres) + route-level
 pnpm typecheck
 pnpm lint
 pnpm build
@@ -153,6 +153,7 @@ All endpoints return JSON. Errors use one shape: `{ "error": { "code": "EVENT_FU
 | `GET /api/events/:id` | Anyone (drafts: owner only) | One event with places left |
 | `POST /api/events` | Organizer | Create (draft or published) |
 | `PATCH /api/events/:id` | Owner | Edit fields or status |
+| `DELETE /api/events/:id` | Owner | Delete permanently, with its images and registrations; a published event with registrations must be canceled first |
 | `GET /api/events/:id/attendees` | Owner | Attendee list |
 | `POST /api/events/:id/images` | Owner | Upload a cover (replaces the old one) or a gallery photo; multipart `file` + `kind` (`cover` / `gallery`); JPG, PNG or WebP, up to 2 MB, gallery up to 5 |
 | `DELETE /api/events/:id/images/:imageId` | Owner | Remove an image |

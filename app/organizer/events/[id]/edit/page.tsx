@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EventForm } from "@/components/events/event-form";
+import { DeleteEventButton } from "@/components/events/delete-event-button";
 import { EventStatusActions } from "@/components/events/event-status-actions";
 import { ImageManager } from "@/components/events/image-manager";
 import { Alert } from "@/components/ui/alert";
@@ -95,6 +96,20 @@ export default async function EditEventPage({ params, searchParams }: PageProps<
           />
         </section>
       )}
+
+      <section aria-labelledby="delete-heading" className="rounded-2xl border border-rose-500/20 bg-surface/80 p-6 shadow-xl shadow-black/20">
+        <h2 id="delete-heading" className="mb-1 text-base font-semibold">
+          Delete event
+        </h2>
+        <p className="mb-4 text-sm text-ink-muted">Removes the event for good. Use Cancel instead if attendees should see that it&apos;s off.</p>
+        <DeleteEventButton
+          eventId={event.id}
+          eventTitle={event.title}
+          status={event.status}
+          activeRegistrations={event.activeRegistrations}
+          hasImages={event.coverImageId !== null || event.galleryImageIds.length > 0}
+        />
+      </section>
     </div>
   );
 }

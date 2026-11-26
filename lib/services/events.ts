@@ -79,6 +79,31 @@ export async function updateEvent(actor: Actor, eventId: string, input: UpdateEv
   return toEventDto(event, now);
 }
 
+/**
+ * Permanently deletes one of my events, with its images and registrations.
+ * A published event that people are registered for must be canceled first,
+ * so attendees are never dropped without the event showing as canceled.
+ * Takes the event row lock, so a registration can't slip in mid-delete.
+ */
+export async function deleteEvent(actor: Actor, eventId: string) {
+  return prisma.$transaction(async (tx) => {
+    if (!(await lockEventRow(tx, eventId, actor.id))) throw notFound("Event");
+    const event = await tx.event.findUniqueOrThrow({ where: { id: eventId }, select: { status: true, title: true } });
+    const activeRegistrations = await tx.registration.count({ where: { eventId, status: "ACTIVE" } });
+    if (event.status === "PUBLISHED" && activeRegistrations > 0) {
+      throw new AppError(
+        "EVENT_HAS_REGISTRATIONS",
+        "People are registered for this event. Cancel it first, then you can delete it.",
+      );
+    }
+    // Registrations reference the event with ON DELETE RESTRICT, so remove them
+    // explicitly; images are removed by ON DELETE CASCADE.
+    await tx.registration.deleteMany({ where: { eventId } });
+    await tx.event.delete({ where: { id: eventId } });
+    return { id: eventId, title: event.title };
+  });
+}
+
 /** Public listing: published events that have not started yet, soonest first. */
 export async function listPublicEvents() {
   const now = new Date();
