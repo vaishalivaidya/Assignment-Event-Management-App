@@ -135,11 +135,10 @@ Canceling a registration and editing capacity take **the same lock**, so a capac
 
 ## AI usage
 
-I used **Claude Code** (Anthropic's coding assistant) as a pair programmer throughout:
+I built this with **Claude Code** (Anthropic's coding assistant). How the work was split:
 
-- **Planning:** we wrote a build plan first (stack, data model, concurrency approach, tests, schedule), then built it phase by phase.
-- **Code:** Claude Code drafted the schema, services, API routes, UI and tests. Each phase ended with typecheck, lint, the test suite and the build all passing before I moved on.
-- **Verification:** the concurrency tests were checked against a deliberately broken version (the lock removed), and every UI flow was clicked through in a browser at desktop and phone widths. That process caught and fixed several bugs: Next.js build-time errors being swallowed by the error wrapper, daylight-saving times shifting the wrong way, and the time zone dropdown showing UTC for "Asia/Kolkata" events.
+- **My decisions:** I asked for a written build plan before any code, then approved each of the six phases before it started. I chose the extras beyond the brief: a dark theme, a cover image plus a 5-photo gallery (rather than a single image), and deleting events with a "cancel first if people are registered" rule. I approved every push to GitHub and the one reset of my local database.
+- **What Claude Code did:** proposed the stack and data model, wrote the schema, services, API routes, UI, tests and these docs, and ran typecheck, lint, the test suite and the build at the end of every phase.
+- **My own testing:** I ran the app locally, created a real event ("Holi Festival Celebration 2027") with my own poster, and reported the problems I hit: a server error after the images feature was added, and posters being cropped on the cards and banner. Both were fixed (the first by making the dev database client refresh after a schema change, the second by showing covers uncropped).
+- **Verification:** the concurrency tests were checked against a deliberately broken version (the lock removed: 10 of 20 attendees got the single place), and the UI was clicked through in a browser at desktop and phone widths. This caught several bugs that were fixed: Next.js build-time errors being swallowed by the error wrapper, daylight-saving times shifting the wrong way, the time zone dropdown showing UTC for "Asia/Kolkata" events, and two fresh-clone setup failures.
 - **Data:** no confidential information or real credentials were shared with the tool. All accounts and data are fake demo values.
-
-I reviewed the code and can explain, debug and change any part of it.
