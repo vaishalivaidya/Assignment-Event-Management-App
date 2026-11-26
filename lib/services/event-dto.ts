@@ -15,12 +15,14 @@ export type EventRow = {
   status: EventStatus;
   organizer: { name: string };
   _count: { registrations: number }; // active registrations only (see eventInclude)
+  images: { id: string; isCover: boolean }[]; // ids only, never the image bytes
 };
 
-/** Prisma include that counts ACTIVE registrations only. */
+/** Prisma include that counts ACTIVE registrations only and lists image ids (not bytes). */
 export const eventInclude = {
   organizer: { select: { name: true } },
   _count: { select: { registrations: { where: { status: "ACTIVE" as const } } } },
+  images: { select: { id: true, isCover: true }, orderBy: { createdAt: "asc" as const } },
 };
 
 export function availabilityOf(
@@ -52,6 +54,8 @@ export function toEventDto(event: EventRow, now = new Date()) {
     activeRegistrations,
     placesLeft: Math.max(event.capacity - activeRegistrations, 0),
     availability: availabilityOf(event, activeRegistrations, now),
+    coverImageId: event.images.find((image) => image.isCover)?.id ?? null,
+    galleryImageIds: event.images.filter((image) => !image.isCover).map((image) => image.id),
   };
 }
 

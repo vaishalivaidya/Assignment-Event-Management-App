@@ -1,6 +1,6 @@
 # Gather: event management app
 
-Organizers create and manage events; attendees discover them and register. Built for the Appening full-stack assignment.
+Organizers create and manage events (with a cover image and a small photo gallery); attendees discover them and register. Built for the Appening full-stack assignment.
 
 The interesting part is the **capacity guarantee**: when many people try to take the last place at the same moment, exactly one gets it. See [Capacity and concurrency](#capacity-and-concurrency) and [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md).
 
@@ -71,12 +71,12 @@ Password for every account: `Password123!` (demo only).
 | `attendee2@demo.test` | Attendee | |
 | `attendee3@demo.test` | Attendee | Has a canceled registration |
 
-Seeded events cover every case: plenty of room, one place left, full, a different time zone (London), draft, canceled, and already started. You can also sign up new accounts at `/signup`.
+Seeded events cover every case: plenty of room, one place left, full, a different time zone (London), draft, canceled, and already started. Four events have generated cover images and one has a gallery (the seed draws them in code, so no image files are needed). You can also sign up new accounts at `/signup`.
 
 ## Tests
 
 ```bash
-pnpm test            # 60 tests: unit + integration (real Postgres) + route-level
+pnpm test            # 73 tests: unit + integration (real Postgres) + route-level
 pnpm typecheck
 pnpm lint
 pnpm build
@@ -90,6 +90,7 @@ What they cover:
 | --- | --- |
 | Concurrency | 20 attendees race for 1 place: exactly 1 wins. 30 race for 5: exactly 5 win. The same attendee sends 10 requests at once: 1 registration. Cancels interleaved with registrations. Capacity cut during a rush. |
 | Duplicates | Second registration refused; re-register after cancel allowed; the database index blocks duplicates even if the app check is bypassed |
+| Images | A new cover replaces the old one; 8 simultaneous gallery uploads stop at 5; files are checked by their bytes, not their name; over 2 MB refused; another organizer gets 404; draft images hidden from the public |
 | Capacity | Cancel releases a place; capacity can't go below active registrations; DB `CHECK (capacity > 0)` |
 | Ownership and roles | Another organizer gets 404 for your attendee list and edits; an attendee can't cancel someone else's registration; wrong role → 403; no session or forged cookie → 401; `organizerId` in the body is ignored |
 | Validation and time zones | Field errors, end before start, unknown zone; IST, London summer/winter, DST gaps |
@@ -153,6 +154,9 @@ All endpoints return JSON. Errors use one shape: `{ "error": { "code": "EVENT_FU
 | `POST /api/events` | Organizer | Create (draft or published) |
 | `PATCH /api/events/:id` | Owner | Edit fields or status |
 | `GET /api/events/:id/attendees` | Owner | Attendee list |
+| `POST /api/events/:id/images` | Owner | Upload a cover (replaces the old one) or a gallery photo; multipart `file` + `kind` (`cover` / `gallery`); JPG, PNG or WebP, up to 2 MB, gallery up to 5 |
+| `DELETE /api/events/:id/images/:imageId` | Owner | Remove an image |
+| `GET /api/images/:imageId` | Anyone (draft images: owner only) | Image bytes, cached for good once public |
 | `POST /api/events/:id/registrations` | Attendee | Register |
 | `DELETE /api/registrations/:id` | Owner of the registration | Cancel |
 | `GET /api/organizer/events` | Organizer | Dashboard data |

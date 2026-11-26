@@ -4,6 +4,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { utcToZonedLocal, zonedLocalToUtc } from "../lib/datetime";
 import { prisma } from "../lib/db";
+import { gradientPng } from "./demo-images";
 
 // Demo-only password, documented in the README. Never use in production.
 const DEMO_PASSWORD = "Password123!";
@@ -53,7 +54,7 @@ async function main() {
   }) => prisma.event.create({ data });
 
   // Published, plenty of room.
-  await event({
+  const react = await event({
     organizerId: org1.id,
     title: "React Meetup Pune",
     description:
@@ -157,7 +158,18 @@ async function main() {
     data: { eventId: london.id, attendeeId: att3.id, status: "CANCELED", canceledAt: new Date() },
   });
 
-  console.log("Seeded 5 users and 7 events. Password for every demo account:", DEMO_PASSWORD);
+  // Generated gradient images: covers for four events, a small gallery for one.
+  const image = (eventId: string, isCover: boolean, data: Uint8Array<ArrayBuffer>) =>
+    prisma.eventImage.create({ data: { eventId, isCover, mimeType: "image/png", sizeBytes: data.byteLength, data } });
+  await image(react.id, true, gradientPng(960, 480, [49, 46, 129], [8, 145, 178], 1));
+  await image(nearlyFull.id, true, gradientPng(960, 480, [15, 118, 110], [30, 64, 175], 2));
+  await image(full.id, true, gradientPng(960, 480, [180, 83, 9], [190, 18, 60], 3));
+  await image(london.id, true, gradientPng(960, 480, [29, 78, 216], [109, 40, 217], 4));
+  await image(react.id, false, gradientPng(640, 480, [76, 29, 149], [219, 39, 119], 5));
+  await image(react.id, false, gradientPng(640, 480, [3, 105, 161], [16, 185, 129], 6));
+  await image(react.id, false, gradientPng(640, 480, [88, 28, 135], [37, 99, 235], 7));
+
+  console.log("Seeded 5 users, 7 events and 7 images. Password for every demo account:", DEMO_PASSWORD);
 }
 
 main()

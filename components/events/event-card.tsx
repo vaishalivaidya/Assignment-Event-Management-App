@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { imageUrl } from "@/lib/images";
 import type { EventDto } from "@/lib/services/event-dto";
 import { formatDateTile, formatEventSchedule } from "@/lib/format";
 import { AvailabilityBadge } from "./availability-badge";
@@ -13,6 +15,23 @@ export function EventCard({ event }: { event: EventDto }) {
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -right-24 size-48 rounded-full bg-brand/20 opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
       />
+      {/* Cover image, or a soft gradient so every card in the grid has the same shape. */}
+      <div className="relative -mx-5 -mt-5 mb-4 aspect-[2/1] overflow-hidden border-b border-line bg-linear-to-br from-brand-2/30 via-surface-2 to-brand/20">
+        {event.coverImageId ? (
+          <Image
+            src={imageUrl(event.coverImageId)}
+            alt=""
+            fill
+            unoptimized
+            sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <span aria-hidden="true" className="grid h-full place-items-center text-5xl font-bold text-white/10">
+            {event.title.charAt(0)}
+          </span>
+        )}
+      </div>
       <div className="flex items-start gap-4">
         <div
           aria-hidden="true"

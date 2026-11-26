@@ -11,11 +11,13 @@ const NETWORK_ERROR: ApiError = {
 
 export async function apiRequest<T>(method: string, path: string, body?: unknown): Promise<ApiResult<T>> {
   let response: Response;
+  // FormData (file uploads) is sent as-is; the browser sets the multipart header.
+  const isForm = body instanceof FormData;
   try {
     response = await fetch(path, {
       method,
-      headers: body === undefined ? undefined : { "content-type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: body === undefined || isForm ? undefined : { "content-type": "application/json" },
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
   } catch {
     return { ok: false, error: NETWORK_ERROR };

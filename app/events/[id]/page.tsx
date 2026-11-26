@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import { imageUrl } from "@/lib/images";
 import { cache } from "react";
 import { AvailabilityBadge } from "@/components/events/availability-badge";
 import { RegistrationPanel } from "@/components/events/registration-panel";
@@ -37,7 +39,22 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
         ← All events
       </Link>
 
-      <header className="mt-4 mb-6">
+      {event.coverImageId && (
+        <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/40">
+          <Image
+            src={imageUrl(event.coverImageId)}
+            alt={`Cover image for ${event.title}`}
+            fill
+            unoptimized
+            priority
+            sizes="(min-width: 1024px) 976px, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-canvas/70 via-transparent to-transparent" />
+        </div>
+      )}
+
+      <header className="mt-6 mb-6">
         <div className="mb-3 flex flex-wrap gap-2">
           <AvailabilityBadge availability={event.availability} placesLeft={event.placesLeft} />
           {isOwner && <Badge tone="indigo">Your event</Badge>}
@@ -52,6 +69,33 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
             About this event
           </h2>
           <p className="mt-3 text-sm leading-6 whitespace-pre-line text-ink-soft">{event.description}</p>
+
+          {event.galleryImageIds.length > 0 && (
+            <>
+              <h2 className="mt-8 text-base font-semibold text-ink">Gallery</h2>
+              <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {event.galleryImageIds.map((imageId, index) => (
+                  <li key={imageId}>
+                    <a
+                      href={imageUrl(imageId)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-brand-soft"
+                    >
+                      <Image
+                        src={imageUrl(imageId)}
+                        alt={`Photo ${index + 1} of ${event.galleryImageIds.length} from ${event.title} (opens full size)`}
+                        fill
+                        unoptimized
+                        sizes="(min-width: 640px) 200px, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
 
         {/* On phones the key facts and the Register button come before the description. */}

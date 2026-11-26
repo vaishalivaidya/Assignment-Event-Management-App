@@ -73,7 +73,8 @@ export function EventForm({ mode, timeZones, initial, eventId, activeRegistratio
       return;
     }
     if (mode === "create") {
-      router.push("/organizer");
+      // Images need an event id, so continue on the edit page where they can be added.
+      router.push(`/organizer/events/${result.data.event.id}/edit?created=1`);
       router.refresh();
       return;
     }

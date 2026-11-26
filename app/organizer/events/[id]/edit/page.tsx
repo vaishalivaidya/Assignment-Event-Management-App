@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EventForm } from "@/components/events/event-form";
 import { EventStatusActions } from "@/components/events/event-status-actions";
+import { ImageManager } from "@/components/events/image-manager";
+import { Alert } from "@/components/ui/alert";
 import { StatusBadge } from "@/components/events/status-badge";
 import { PageHeader } from "@/components/ui/states";
 import { utcToZonedLocal } from "@/lib/datetime";
@@ -13,8 +15,9 @@ import { parseId } from "@/lib/validation";
 
 export const metadata: Metadata = { title: "Edit event" };
 
-export default async function EditEventPage({ params }: PageProps<"/organizer/events/[id]/edit">) {
+export default async function EditEventPage({ params, searchParams }: PageProps<"/organizer/events/[id]/edit">) {
   const { id } = await params;
+  const isJustCreated = (await searchParams).created === "1";
   const actor = await requirePageRole("ORGANIZER", `/organizer/events/${id}/edit`);
   // Scoped to the signed-in organizer: someone else's event is a 404.
   const event = await orNotFound(Promise.resolve().then(() => getOrganizerEvent(actor, parseId(id, "Event"))));
@@ -31,6 +34,12 @@ export default async function EditEventPage({ params }: PageProps<"/organizer/ev
         description={formatEventSchedule(event.startsAt, event.endsAt, event.timezone)}
         action={<StatusBadge status={event.status} />}
       />
+
+      {isJustCreated && (
+        <Alert tone="success" title="Event created">
+          Add a cover image and some photos below to make it stand out.
+        </Alert>
+      )}
 
       <section aria-labelledby="status-heading" className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
         <h2 id="status-heading" className="mb-1 text-base font-semibold">
@@ -49,6 +58,20 @@ export default async function EditEventPage({ params }: PageProps<"/organizer/ev
           hasStarted={event.availability === "STARTED"}
         />
       </section>
+
+      {event.status !== "CANCELED" && (
+        <section aria-labelledby="images-heading" className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">
+          <h2 id="images-heading" className="mb-4 text-base font-semibold">
+            Images
+          </h2>
+          <ImageManager
+            eventId={event.id}
+            eventTitle={event.title}
+            coverImageId={event.coverImageId}
+            galleryImageIds={event.galleryImageIds}
+          />
+        </section>
+      )}
 
       {event.status !== "CANCELED" && (
         <section aria-labelledby="details-heading" className="rounded-2xl border border-line bg-surface/80 shadow-xl shadow-black/20 p-6">

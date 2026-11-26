@@ -25,13 +25,14 @@ I chose one Next.js app over a separate React + Express pair because it is quick
 
 ## Data model
 
-Three tables ([schema](../prisma/schema.prisma), [migration](../prisma/migrations)):
+Four tables ([schema](../prisma/schema.prisma), [migrations](../prisma/migrations)):
 
 | Table | Key columns | Rules enforced by the database |
 | --- | --- | --- |
 | `users` | `id`, `name`, `email`, `password_hash`, `role` (`ORGANIZER` / `ATTENDEE`) | unique email; `CHECK (email = lower(email))` |
 | `events` | `organizer_id`, `title`, `description`, `starts_at`, `ends_at`, `timezone`, `venue`, `capacity`, `status` (`DRAFT` / `PUBLISHED` / `CANCELED`) | `CHECK (capacity > 0)`; `CHECK (ends_at IS NULL OR ends_at > starts_at)`; FK to users |
 | `registrations` | `event_id`, `attendee_id`, `status` (`ACTIVE` / `CANCELED`), `created_at`, `canceled_at` | **partial unique index** `(event_id, attendee_id) WHERE status = 'ACTIVE'`; `canceled_at` set exactly when canceled |
+| `event_images` | `event_id`, `is_cover`, `mime_type`, `size_bytes`, `data` (bytea), `created_at` | **partial unique index** `(event_id) WHERE is_cover` (one cover per event); type limited to JPEG/PNG/WebP; `size_bytes ≤ 2 MB` and equal to the stored bytes; deleted with its event |
 
 Decisions:
 
@@ -39,6 +40,7 @@ Decisions:
 - **Canceling is a status change, not a delete.** The organizer keeps a history, an attendee can register again after canceling (the unique index only covers `ACTIVE` rows), and the attendee dashboard can show "You canceled".
 - **Time is stored as a UTC instant plus the event's IANA zone.** The form takes local wall-clock time and a zone; the server converts with `Intl` only (no date library), including daylight-saving edge cases, which are tested. Pages always show times in the event's own zone with the zone named, for example "6:30 pm GMT+5:30".
 - Prisma can't express partial indexes or CHECK constraints, so they are **hand-written SQL in the migration**.
+- **Images are stored in Postgres** so the project still runs with nothing but `docker compose up`. Uploads take the same event row lock as registrations, so 8 simultaneous gallery uploads still stop at 5 (tested). Files are identified by their first bytes, not their name or the browser's claimed type, and served with `X-Content-Type-Options: nosniff`, so a disguised HTML or SVG file can't be uploaded. Every upload gets a new id, so public images are cached as `immutable`; draft images are private to their organizer. List queries select image ids only, never the bytes. In production I would put the files in object storage (S3 or similar) behind a CDN and generate resized thumbnails; the database would keep only the metadata.
 
 ## Capacity and concurrency
 
@@ -112,7 +114,7 @@ Canceling a registration and editing capacity take **the same lock**, so a capac
 
 ## Status
 
-**Done:** every core requirement in the brief. Event create, edit, publish and cancel, with owner-only access and all the validation rules. Public listing and detail page with places left, plus loading, empty and error states. Registration and cancellation with duplicate prevention, capacity enforcement, closed/started/canceled handling and race safety. Organizer dashboard with counts and the attendee list, protected by ownership. Attendee dashboard separating upcoming from past and canceled. There are 60 automated tests, a manual race script, and the UI was checked in the browser at desktop and phone widths.
+**Done:** every core requirement in the brief. Event create, edit, publish and cancel, with owner-only access and all the validation rules. Public listing and detail page with places left, plus loading, empty and error states. Registration and cancellation with duplicate prevention, capacity enforcement, closed/started/canceled handling and race safety. Organizer dashboard with counts and the attendee list, protected by ownership. Attendee dashboard separating upcoming from past and canceled. Extra beyond the brief: a cover image and up to 5 gallery photos per event, and a dark theme. There are 73 automated tests, a manual race script, and the UI was checked in the browser at desktop and phone widths.
 
 **Not done:**
 
@@ -128,6 +130,7 @@ Canceling a registration and editing capacity take **the same lock**, so a capac
 4. Add rate limiting on login, sign-up and registration.
 5. Add search, filters and pagination to the listing.
 6. Run CI on every push (typecheck, lint, tests against a Postgres service, build).
+7. Move images to object storage with resized thumbnails, and let organizers reorder the gallery.
 
 ## AI usage
 
