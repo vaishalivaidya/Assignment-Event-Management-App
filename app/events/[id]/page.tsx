@@ -41,7 +41,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
       </Link>
 
       {event.coverImageId && (
-        <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl shadow-black/40">
+        <div className="relative mt-4 aspect-2/1 overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl shadow-black/40">
           <CoverImage
             imageId={event.coverImageId}
             alt={`Cover image for ${event.title}`}

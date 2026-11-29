@@ -15,7 +15,7 @@ export function EventCard({ event }: { event: EventDto }) {
         className="pointer-events-none absolute -top-24 -right-24 size-48 rounded-full bg-brand/20 opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
       />
       {/* Cover image, or a soft gradient so every card in the grid has the same shape. */}
-      <div className="relative -mx-5 -mt-5 mb-4 aspect-[2/1] overflow-hidden border-b border-line bg-linear-to-br from-brand-2/30 via-surface-2 to-brand/20">
+      <div className="relative -mx-5 -mt-5 mb-4 aspect-3/2 overflow-hidden border-b border-line bg-linear-to-br from-brand-2/30 via-surface-2 to-brand/20">
         {event.coverImageId ? (
           <CoverImage
             imageId={event.coverImageId}

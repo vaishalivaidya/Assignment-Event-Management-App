@@ -71,7 +71,7 @@ Password for every account: `Password123!` (demo only).
 | `attendee2@demo.test` | Attendee | |
 | `attendee3@demo.test` | Attendee | Has a canceled registration |
 
-Seeded events cover every case: plenty of room, one place left, full, a different time zone (London), draft, canceled, and already started. Four events have generated cover images and one has a gallery (the seed draws them in code, so no image files are needed). You can also sign up new accounts at `/signup`.
+Seeded events cover every case: plenty of room, one place left, full, a different time zone (London), draft, canceled, and already started. Every event has a cover photo and the React meetup has a three-photo gallery (files in `prisma/demo-images/`, see [Photo credits](#photo-credits)). You can also sign up new accounts at `/signup`.
 
 ## Tests
 
@@ -167,3 +167,20 @@ All endpoints return JSON. Errors use one shape: `{ "error": { "code": "EVENT_FU
 
 - [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md): data model, key decisions, assumptions, trade-offs, what's finished and what isn't, and how AI tools were used
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): outline of the demo video
+
+## Photo credits
+
+Demo photos in `prisma/demo-images/` are from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license):
+
+| File | Photo |
+| --- | --- |
+| `react-cover.jpg` | [Crowd at a conference](https://unsplash.com/photos/crowd-of-people-sitting-on-chairs-inside-room-F2KRf_QfCqw) by [@headwayio](https://unsplash.com/@headwayio) |
+| `react-gallery-1.jpg` | [Speaker on stage](https://unsplash.com/photos/speaker-on-stage-addressing-large-audience-6vAjp0pscX0) by [@apellaes](https://unsplash.com/@apellaes) |
+| `react-gallery-2.jpg` | [People using laptops](https://unsplash.com/photos/people-sitting-and-using-laptops-XZkk5xT8Xrk) by [@productschool](https://unsplash.com/@productschool) |
+| `react-gallery-3.jpg` | [People inside a conference](https://unsplash.com/photos/people-inside-conference-cuKJre3nyYc) by [@jakobdalbjorn](https://unsplash.com/@jakobdalbjorn) |
+| `postgres-workshop.jpg` | [People coding at monitors](https://unsplash.com/photos/people-coding-at-monitors-in-workspace-Im_cQ6hQo10) by [@sigmund](https://unsplash.com/@sigmund) |
+| `founders-breakfast.jpg` | [Bread with coffee and drinks](https://unsplash.com/photos/assorted-bread-with-coffee-and-drinks-pDC7vQrW-EM) by [@johnnyhammer](https://unsplash.com/@johnnyhammer) |
+| `typescript-london.jpg` | [London skyline](https://unsplash.com/photos/aerial-photography-of-london-skyline-during-daytime-Oja2ty_9ZLM) by [@bendavisual](https://unsplash.com/@bendavisual) |
+| `design-systems-day.jpg` | [Sticky notes on a board](https://unsplash.com/photos/colorful-sticky-notes-pinned-to-board-ETRPjvb0KM0) by [@patrickperkins](https://unsplash.com/@patrickperkins) |
+| `cloud-cost-clinic.jpg` | [Server room aisle](https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8) by [@ismailenesayhan](https://unsplash.com/@ismailenesayhan) |
+| `code-review.jpg` | [Code on a MacBook Pro](https://unsplash.com/photos/turned-on-macbook-pro-wit-programming-codes-display-f77Bh3inUpE) by [@clark_fransa](https://unsplash.com/@clark_fransa) |

@@ -1,10 +1,11 @@
 // Demo data for local development. Wipes and recreates everything, so it is
 // safe to re-run. Events are scheduled N days from today, so "upcoming" stays true.
 import "dotenv/config";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import bcrypt from "bcryptjs";
 import { utcToZonedLocal, zonedLocalToUtc } from "../lib/datetime";
 import { prisma } from "../lib/db";
-import { gradientPng } from "./demo-images";
 
 // Demo-only password, documented in the README. Never use in production.
 const DEMO_PASSWORD = "Password123!";
@@ -106,7 +107,7 @@ async function main() {
   });
 
   // Draft: must not appear publicly.
-  await event({
+  const draft = await event({
     organizerId: org1.id,
     title: "Design Systems Day (draft)",
     description: "Still being planned.",
@@ -158,5 +159,29 @@ async function main() {
     data: { eventId: london.id, attendeeId: att3.id, status: "CANCELED", canceledAt: new Date() },
   });
 
-  // Generated gradient images: covers for four events, a small gallery for one.
-  const image = (eventId: string, isCover: boolean, data: Uint8Array<ArrayBuffer>) =
+  // Photos from Unsplash (free licence; credits in README): a cover for every
+  // event and a three-photo gallery for the React meetup.
+  const image = (eventId: string, isCover: boolean, file: string) => {
+    const data = new Uint8Array(readFileSync(join(process.cwd(), "prisma", "demo-images", file)));
+    return prisma.eventImage.create({ data: { eventId, isCover, mimeType: "image/jpeg", sizeBytes: data.byteLength, data } });
+  };
+  await image(react.id, true, "react-cover.jpg");
+  await image(nearlyFull.id, true, "postgres-workshop.jpg");
+  await image(full.id, true, "founders-breakfast.jpg");
+  await image(london.id, true, "typescript-london.jpg");
+  await image(draft.id, true, "design-systems-day.jpg");
+  await image(canceled.id, true, "cloud-cost-clinic.jpg");
+  await image(started.id, true, "code-review.jpg");
+  await image(react.id, false, "react-gallery-1.jpg");
+  await image(react.id, false, "react-gallery-2.jpg");
+  await image(react.id, false, "react-gallery-3.jpg");
+
+  console.log("Seeded 5 users, 7 events and 10 photos. Password for every demo account:", DEMO_PASSWORD);
+}
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());
