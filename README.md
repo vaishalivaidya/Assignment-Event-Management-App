@@ -166,7 +166,6 @@ All endpoints return JSON. Errors use one shape: `{ "error": { "code": "EVENT_FU
 ## More
 
 - [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md): data model, key decisions, assumptions, trade-offs, what's finished and what isn't, and how AI tools were used
-- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): outline of the demo video
 
 ## Photo credits
 
